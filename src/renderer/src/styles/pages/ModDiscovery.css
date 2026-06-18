@@ -1,0 +1,362 @@
+.mod-discovery-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.mod-grid-search {
+    grid-column: 1 / -1;
+}
+
+.mod-search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.mod-sort-select {
+    height: 34px;
+    background-color: #313233;
+    border: 3px solid #1E1E1F;
+    color: white;
+    font-size: 12px;
+    padding: 0 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    outline: none;
+}
+
+.mod-search-box {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    background-color: #313233;
+    border: 3px solid #1E1E1F;
+    padding: 0 8px;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.mod-search-icon {
+    flex-shrink: 0;
+}
+
+.mod-search-input {
+    width: 100%;
+    outline: none;
+    background-color: transparent;
+    color: white;
+    font-size: 16px;
+    border: none;
+}
+
+.mod-search-input::placeholder {
+    color: #6f6f6f;
+}
+
+.mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 16px;
+    flex: 1;
+    align-content: start;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.mod-card {
+    background-color: #48494A;
+    border: 3px solid #1E1E1F;
+    padding: 12px;
+    cursor: pointer;
+    transition: border-color 0.1s, transform 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mod-card:hover {
+    border-color: #6b6c6d;
+}
+
+.mod-card:active {
+    transform: scale(0.97, 0.94);
+}
+
+.mod-card-icon {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mod-card-icon-placeholder {
+    background-color: #3a3b3c;
+}
+
+.mod-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.mod-card-title {
+    color: white;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mod-card-authors {
+    color: #a0a0a0;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mod-card-description {
+    color: #BCBEC0;
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mod-card-footer {
+    display: flex;
+    align-items: center;
+}
+
+.mod-card-installs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #a0a0a0;
+    font-size: 12px;
+}
+
+.mod-readme-container {
+    margin: 8px;
+}
+
+.mod-md-h1 {
+    color: white;
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.mod-md-h2 {
+    color: white;
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.mod-md-h3 {
+    color: white;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.mod-md-p {
+    color: #BCBEC0;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.mod-md-li {
+    color: #BCBEC0;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.mod-md-ol {
+    list-style: decimal;
+    margin: 8px 0 8px 24px;
+}
+
+.mod-md-ul {
+    list-style: disc;
+    margin: 8px 0 8px 24px;
+}
+
+.mod-md-code {
+    color: #BCBEC0;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.mod-md-pre {
+    background-color: #3e3e47;
+    color: #d4d5d6;
+    padding: 8px;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.mod-md-blockquote {
+    border-left: 4px solid #5a5b5c;
+    padding-left: 16px;
+    font-style: italic;
+    color: #BCBEC0;
+}
+
+.mod-md-table {
+    border-collapse: collapse;
+    border: 1px solid #5a5b5c;
+    margin: 12px 0;
+    width: 100%;
+    text-align: left;
+}
+
+.mod-md-thead {
+    background-color: #46464d;
+}
+
+.mod-md-tr {
+    border-bottom: 1px solid #5a5b5c;
+}
+
+.mod-md-th {
+    color: #BCBEC0;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border: 1px solid #5a5b5c;
+}
+
+.mod-md-td {
+    color: #BCBEC0;
+    font-size: 14px;
+    padding: 8px 12px;
+    border: 1px solid #5a5b5c;
+}
+
+.mod-md-img {
+    max-width: 100%;
+    height: auto;
+    margin: 8px 0;
+}
+
+.mod-md-link {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+.mod-release-empty {
+    color: #BCBEC0;
+    font-size: 14px;
+}
+
+.mod-release-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mod-release-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.mod-release-name {
+    color: white;
+    font-size: 14px;
+}
+
+.mod-release-date {
+    color: #BCBEC0;
+    font-size: 12px;
+}
+
+.mod-release-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.mod-install-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.mod-install-button:hover {
+    background-color: #1d4ed8;
+}
+
+.mod-uninstall-button {
+    background-color: #dc2626;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.mod-uninstall-button:hover {
+    background-color: #b91c1c;
+}
+
+.mod-details-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+}
+
+.mod-details-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.mod-details-link {
+    color: white;
+    font-size: 14px;
+}
+
+.mod-details-popup {
+    width: min(1100px, calc(100vw - 32px));
+    height: min(900px, calc(100vh - 32px));
+    max-height: calc(100vh - 32px);
+}
+
+.mod-card-skeleton {
+    cursor: default;
+    pointer-events: none;
+}
+
+.mod-card-skeleton:hover {
+    border-color: #1E1E1F;
+}
+
+.mod-card-skeleton-icon {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background-color: #3a3b3c;
+    animation: mod-skeleton-pulse 1s ease-in-out infinite;
+}
+
+.mod-card-skeleton-text {
+    border-radius: 3px;
+    background-color: #3a3b3c;
+    margin-bottom: 4px;
+    animation: mod-skeleton-pulse 1s ease-in-out infinite;
+}
+
+@keyframes mod-skeleton-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}

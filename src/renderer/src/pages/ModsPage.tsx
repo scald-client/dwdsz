@@ -1,0 +1,109 @@
+import * as child from "child_process";
+import * as fs from "fs";
+import { useEffect, useState } from "react";
+
+import { MainPanel } from "@renderer/components/MainPanel";
+import { MinecraftButton } from "@renderer/components/MinecraftButton";
+import { PopupPanel } from "@renderer/components/PopupPanel";
+
+import { GetAllMods, ValidatedMod } from "@renderer/scripts/Mods";
+import { useAppStore } from "@renderer/states/AppStore";
+
+function getPaths() {
+    return useAppStore.getState().platform.getPaths();
+}
+
+const openModsFolder = () => {
+    const paths = getPaths();
+    if (!fs.existsSync(paths.modsPath)) fs.mkdirSync(paths.modsPath, { recursive: true });
+
+    const startGameCmd = `explorer "${paths.modsPath}"`;
+    child.spawn(startGameCmd, { shell: true });
+};
+
+export function ModsPage() {
+    /** Page which will display information about each folder in the 'mods' directory. */
+    /** Will report any errors and why they are not valid to select etc */
+    /** Todo make this popup a panel after a more info button is pressed or something */
+
+    const [allReports, setAllReports] = useState<ValidatedMod[]>([]);
+    const [selectedReport, setSelectedReport] = useState<ValidatedMod | undefined>(undefined);
+
+    useEffect(() => {
+        setAllReports(GetAllMods());
+    }, []);
+
+    return (
+        <>
+            <MainPanel>
+                <div className="mods-page">
+                    <p className="minecraft-seven mods-title">Mod Manager</p>
+                    <div className="mods-list scrollbar">
+                        {allReports.map(report => (
+                            <div
+                                className="mods-item"
+                                onClick={() => {
+                                    setSelectedReport(report);
+                                }}
+                                key={report.id}
+                            >
+                                <div className="mods-item-inner">
+                                    <p className="minecraft-seven mods-item-name">{report.id}</p>
+                                    {report.errors.length > 0 && (
+                                        <p className="minecraft-seven mods-item-error">
+                                            {report.errors.length} Errors!
+                                        </p>
+                                    )}
+                                    {report.errors.length === 0 && (
+                                        <p className="minecraft-seven mods-item-text">No Errors</p>
+                                    )}
+                                    {report.warnings.length > 0 && (
+                                        <p className="minecraft-seven mods-item-warning">
+                                            {report.warnings.length} Warnings!
+                                        </p>
+                                    )}
+                                    {report.warnings.length === 0 && (
+                                        <p className="minecraft-seven mods-item-text">
+                                            No Warnings
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="mods-footer">
+                        <MinecraftButton text="Open Mods Folder" onClick={openModsFolder} />
+                    </div>
+                </div>
+            </MainPanel>
+            {selectedReport && (
+                <PopupPanel
+                    title={selectedReport.id}
+                    onClose={() => setSelectedReport(undefined)}
+                    size="lg"
+                >
+                    <p className="minecraft-seven mods-popup-subtitle">
+                        {selectedReport.errors.length > 0 ? "Errors:" : "No errors detected!"}
+                    </p>
+                    {selectedReport.errors.length > 0 && (
+                        <ul>
+                            {selectedReport.errors.map(err => (
+                                <li className="minecraft-seven mods-popup-error-item" key={err}>- {err}</li>
+                            ))}
+                        </ul>
+                    )}
+                    <p className="minecraft-seven mods-popup-subtitle">
+                        {selectedReport.warnings.length > 0 ? "Warnings:" : "No warnings detected!"}
+                    </p>
+                    {selectedReport.warnings.length > 0 && (
+                        <ul>
+                            {selectedReport.warnings.map(err => (
+                                <li className="minecraft-seven mods-popup-warning-item" key={err}>- {err}</li>
+                            ))}
+                        </ul>
+                    )}
+                </PopupPanel>
+            )}
+        </>
+    );
+}

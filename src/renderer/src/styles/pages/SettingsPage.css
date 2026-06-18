@@ -1,0 +1,65 @@
+.settings-scroll-hidden {
+    scrollbar-width: none;
+}
+
+.settings-scroll-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+.settings-page {
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    max-height: 100%;
+    border: 3px solid #1E1E1F;
+    background-color: #48494a;
+    overflow-y: auto;
+}
+
+.settings-section {
+    background-color: #313233;
+    padding: 8px 16px;
+}
+
+.settings-regular {
+    padding: 8px 16px;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+}
+
+.settings-toggle-wrap {
+    margin-left: auto;
+}
+
+.settings-title {
+    color: white;
+    font-size: 14px;
+}
+
+.settings-subtitle {
+    color: #BCBEC0;
+    font-size: 12px;
+}
+
+.settings-debug {
+    padding: 8px 16px;
+    color: #BCBEC0;
+    font-size: 14px;
+    flex-shrink: 0;
+    overflow-x: hidden;
+}
+
+.settings-debug-title {
+    color: white;
+}
+
+.settings-actions {
+    padding: 8px;
+    display: flex;
+    gap: 8px;
+}
